@@ -87,6 +87,8 @@ Read these reference files before writing:
 - [references/dialogue_layout.md](references/dialogue_layout.md) when the article includes preserved dialogue
 - [references/code_block_template.md](references/code_block_template.md) when code blocks are present
 
+When generating final WeChat HTML, follow the skill references as the source of truth. Do not depend on external sample files unless the user explicitly provides them as new source material. If the user corrects a recurring style rule, treat it as a candidate rule to fold back into the skill when asked to update the skill.
+
 In short, XiaoWai's writing usually feels:
 - direct
 - human

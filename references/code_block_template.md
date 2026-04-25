@@ -41,6 +41,7 @@ When showing the language label:
 ## Rules
 
 - Use this for commands and code.
+- Command blocks must remain real `pre` / `code` blocks using the verified `code-snippet__fix code-snippet__js` structure. Do not convert commands into blue quote cards or monospace paragraphs.
 - If the source note includes fenced code, convert it into this structure.
 - If the source note includes standalone commands not wrapped in fences, but they clearly function like command examples, they can still be rendered as code blocks.
 - Do not leak raw Markdown fences into the final article.

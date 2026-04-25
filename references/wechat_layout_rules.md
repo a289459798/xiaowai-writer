@@ -14,19 +14,20 @@ The goal is:
 - Use layout to support meaning, not to show off.
 - Reduce large decorative blocks unless they clearly help reading.
 - One article should not feel like a component showroom.
+- Final WeChat HTML should be a fragment starting with `<section>` and ending with the hidden `<mp-style-type data-value="3">` block. Do not add full-page HTML wrappers by default.
 
 ## 2. Visual Identity
 
 The current stable direction is a restrained blue system.
 
 Recommended identity markers:
-- small top label area when useful
-- blue section anchors for major headings
+- centered numbered section anchors for major headings
 - light-blue tag style for subsection labels
-- restrained warning cards
+- restrained blue insight cards
 - clean white background
 
 Do not overuse gradients or saturated color blocks.
+Do not use a top signature strip or large title card in final WeChat HTML unless explicitly requested.
 
 ## 3. Paragraph Rules
 
@@ -49,6 +50,9 @@ Appropriate for:
 Not always needed for:
 - short reflective articles
 - dialogue-led articles
+
+For polished final WeChat articles, default to the centered numbered heading from `component_library.md`.
+Avoid creating a standalone heading for a failed attempt unless the failure itself is the main point. Fold failed attempts into the relevant section.
 
 ### Subheadings
 
@@ -115,6 +119,7 @@ If code or commands appear:
 - use the verified WeChat code block structure
 - include a small language label when useful
 - do not simplify to a plain `pre`
+- do not render commands as quote cards
 
 See `code_block_template.md`.
 

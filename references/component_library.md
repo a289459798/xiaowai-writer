@@ -4,24 +4,110 @@ This file captures the reusable style components extracted from the current publ
 
 These components are the stable style language for XiaoWai's public-account articles.
 
-## 1. Page Shell
+## 1. Final WeChat Shell
 
-Use this as the default outer shell:
+Use this as the default final article shell:
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<body style="margin:0;padding:0;background:#ffffff;">
-  <section style="max-width:720px;margin:0 auto;padding:28px 20px 40px;">
-    <!-- article content -->
-  </section>
-</body>
-</html>
+<section>
+  <!-- article content -->
+</section>
+<p style="display: none;">
+  <mp-style-type data-value="3">
+  </mp-style-type>
+</p>
 ```
 
-## 2. Top Signature Strip
+Do not add `<!DOCTYPE html>`, `<html>`, `<body>`, max-width wrappers, top signature strips, or title cards for final WeChat copy unless the user explicitly asks for a standalone preview page.
+
+## 2. Standard Body Paragraph
+
+```html
+<section style="color:#364152;font-size:15px;line-height:2;margin-bottom:12px;">
+  <span leaf="">正文内容。</span>
+</section>
+```
+
+Use this for the default article paragraph style.
+
+## 3. Centered Numbered Section Header
+
+Use this as the default major heading for polished final WeChat articles:
+
+```html
+<section style="margin:30px 0 20px;text-align:center;">
+  <section style="display:inline-block;min-width:72%;padding:0 10px 14px;border-bottom:1px solid #E2EAF5;box-sizing:border-box;">
+    <section style="display:inline-block;padding:3px 10px;border-radius:999px;background:#EAF2FF;color:#1C4E89;font-size:12px;font-weight:700;line-height:1.5;margin-bottom:10px;">
+      <span leaf="">01</span>
+    </section>
+    <section style="color:#203040;font-size:22px;font-weight:700;line-height:1.45;">
+      <span leaf="">标题</span>
+    </section>
+  </section>
+</section>
+```
+
+Prefer this over large gradient headers or left-number headers for the optimized current style.
+
+## 4. User Prompt / Quote Card
+
+Use for `我说`, `我给的提示词`, short user prompts, or quoted instructions. Do not use this for code commands.
+
+```html
+<section style="margin-bottom:16px;padding:14px 16px;background:#F7FAFF;border-left:4px solid #8DB4E2;border-radius:10px;">
+  <section style="color:#7A8B98;font-size:13px;line-height:1.8;margin-bottom:6px;">
+    <span leaf="">我说</span>
+  </section>
+  <section style="color:#364152;font-size:15px;line-height:2;">
+    <span leaf="">提示词内容</span>
+  </section>
+</section>
+```
+
+## 5. Blue Insight Card
+
+Use for clarifications, key takeaways, or short side notes.
+
+```html
+<section style="padding:14px 16px;background:#F7FAFF;border:1px solid #D8EAFE;border-radius:14px;margin-bottom:18px;">
+  <section style="color:#3A4A5A;font-size:15px;line-height:2;">
+    <span leaf="">说明内容。</span>
+  </section>
+</section>
+```
+
+## 6. Standard Image Block
+
+Use local or uploaded image URLs as provided by the draft. Keep the image simple and centered.
+
+```html
+<section style="text-align: center;" nodeleaf="">
+  <img src="/absolute/path.png" style="max-width:100%;border-radius:15px;background-color:transparent;" type="block">
+</section>
+<section>
+  <span leaf=""><br></span>
+</section>
+```
+
+## 7. Closing Block
+
+Use this instead of a colored closing card for the optimized current style:
+
+```html
+<section style="padding-top:14px;border-top:1px solid #E6EDF3;margin-top:28px;margin-bottom:10px;">
+  <section style="color:#7A8B98;font-size:13px;line-height:1.8;margin-bottom:8px;">
+    <span leaf="">写在最后</span>
+  </section>
+  <section style="color:#364152;font-size:15px;line-height:2;">
+    <span leaf="">结尾正文。</span>
+  </section>
+</section>
+```
+
+## 8. Top Signature Strip
 
 Use when the article benefits from a stable identity marker.
+Do not use it in final WeChat HTML by default.
 
 ```html
 <section style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
@@ -45,9 +131,10 @@ Suitable right-side category text:
 - `CLI 观察`
 - `AI 基础篇`
 
-## 3. Intro Hook Card
+## 9. Intro Hook Card
 
 Use for strong opening contrast in practical or observation articles.
+Do not use it by default in final WeChat HTML; prefer plain opening paragraphs unless the user asks for a card-heavy layout.
 
 ```html
 <section style="margin-bottom:24px;">
@@ -71,17 +158,7 @@ Avoid when:
 - the article is dialogue-led
 - the user says they do not want opening blocks
 
-## 4. Standard Body Paragraph
-
-```html
-<section style="color:#364152;font-size:15px;line-height:2;margin-bottom:16px;">
-  <span leaf="">正文内容</span>
-</section>
-```
-
-Use for the default article paragraph style.
-
-## 5. Secondary Intro Paragraph
+## 10. Secondary Intro Paragraph
 
 ```html
 <section style="color:#7a8b98;font-size:14px;line-height:1.9;margin-bottom:22px;">
@@ -94,9 +171,10 @@ Use for:
 - small transition
 - softer bridge paragraph
 
-## 6. Major Section Header: Green Gradient Style
+## 11. Legacy Major Section Header: Green Gradient Style
 
 This is the main section card seen in instructional articles.
+Use only when intentionally making a heavier visual article.
 
 ```html
 <section style="margin:34px 0 20px;">
@@ -123,9 +201,10 @@ Use for:
 - practical tool articles
 - multi-section instructional articles
 
-## 7. Major Section Header: Flat Blue Number Style
+## 12. Legacy Major Section Header: Flat Blue Number Style
 
 This is the flatter style used in later articles.
+Use sparingly; the centered numbered header is the current default.
 
 ```html
 <section style="margin:28px 0 18px;padding-top:12px;border-top:1px solid #E6EDF3;">
@@ -147,7 +226,7 @@ Use for:
 - flatter visual language
 - articles where you want less block weight
 
-## 8. Light Blue Pill Subheading
+## 13. Light Blue Pill Subheading
 
 Use for subsection labels.
 
@@ -161,7 +240,7 @@ Use for subsection labels.
 
 This is preferred over a thick colored left bar when you want a lighter look.
 
-## 9. Thin Bar Subheading
+## 14. Thin Bar Subheading
 
 Use when you want a slightly more editorial subsection marker.
 
@@ -174,7 +253,7 @@ Use when you want a slightly more editorial subsection marker.
 
 Use sparingly.
 
-## 10. Blue Info Card
+## 15. Legacy Blue Info Card
 
 ```html
 <section style="padding:14px 16px;background:#f8fbff;border:1px solid #e3eeff;border-radius:14px;margin-bottom:18px;">
@@ -192,7 +271,7 @@ Use for:
 - setup notes
 - “这一步最容易混淆”
 
-## 11. Gray Info Card
+## 16. Gray Info Card
 
 ```html
 <section style="padding:14px 16px;background:#f7f8fa;border:1px solid #e6edf3;border-radius:14px;margin-bottom:22px;">
@@ -209,7 +288,7 @@ Use for:
 - summary-like lists
 - neutral grouped information
 
-## 12. Warning Card
+## 17. Warning Card
 
 ```html
 <section style="padding:14px 16px;background:#fff5f5;border:1px solid #fed7d7;border-radius:14px;margin-bottom:18px;">
@@ -227,7 +306,7 @@ Use for:
 - limitation
 - “这里最容易出事”
 
-## 13. Closing Card
+## 18. Legacy Closing Card
 
 ```html
 <section style="padding:14px 16px;background:#fffaf0;border:1px solid #f1e1b8;border-radius:14px;">
@@ -242,15 +321,7 @@ Use for:
 
 Use when the ending needs stronger landing.
 
-## 14. Standard Image Block
-
-```html
-<section style="text-align:center;margin:18px 0 20px;">
-  <span leaf=""><img src="/absolute/path.png" alt="说明" style="max-width:100%;border-radius:15px;background-color:transparent;"></span>
-</section>
-```
-
-## 15. Quiet Numbered List
+## 19. Quiet Numbered List
 
 Use for normal lists inside a section.
 
